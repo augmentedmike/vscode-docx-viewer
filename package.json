@@ -1,0 +1,58 @@
+{
+  "name": "vscode-docx-viewer",
+  "displayName": "VSCode DOCX Viewer",
+  "description": "View .docx files natively in VS Code — no external apps needed",
+  "version": "0.1.0",
+  "publisher": "TyltLLC",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/augmentedmike/vsextensions"
+  },
+  "homepage": "https://github.com/augmentedmike/vsextensions#readme",
+  "bugs": {
+    "url": "https://github.com/augmentedmike/vsextensions/issues"
+  },
+  "keywords": [
+    "docx",
+    "word",
+    "document",
+    "viewer",
+    "preview",
+    "office"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other", "Visualization"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "docxViewer.preview",
+        "displayName": "DOCX Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.docx"
+          }
+        ],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outdir=dist --platform=node --external:vscode --format=cjs",
+    "watch": "bun run build --watch",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "mammoth": "^1.8.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.1",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}
